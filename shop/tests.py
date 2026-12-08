@@ -146,3 +146,10 @@ class OrderTests(ShopAPITestCase):
     def test_orders_cannot_be_listed(self):
         response = self.client.get(reverse("order-list"))
         self.assertEqual(response.status_code, status.HTTP_405_METHOD_NOT_ALLOWED)
+
+
+class LiveTests(ShopAPITestCase):
+    def test_live_ok(self):
+        response = self.client.get(reverse("live"))
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.data["status"], "alive")

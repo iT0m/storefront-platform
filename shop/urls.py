@@ -10,5 +10,6 @@ router.register("orders", views.OrderViewSet, basename="order")
 
 urlpatterns = [
     path("health/", views.health, name="health"),
+    path("live/", views.live, name="live"),
     path("", include(router.urls)),
 ]

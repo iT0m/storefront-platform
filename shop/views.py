@@ -43,3 +43,11 @@ def health(request):
     except Exception:
         return Response({"status": "unavailable", "database": "down"}, status=503)
     return Response({"status": "ok", "database": "up"})
+
+
+@extend_schema(exclude=True)
+@api_view(["GET"])
+@authentication_classes([])
+@permission_classes([AllowAny])
+def live(request):
+    return Response({"status": "alive"})
